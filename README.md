@@ -45,3 +45,5 @@ pytest
 ## Roadmap
 
 See [taxi-genai-assistant-12-week-plan.md](taxi-genai-assistant-12-week-plan.md) for the full 12-week engineering plan.
+
+_Last verified: staging deploy pipeline wired up._
