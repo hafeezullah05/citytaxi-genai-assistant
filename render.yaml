@@ -1,0 +1,12 @@
+services:
+  - type: web
+    name: citytaxi-genai-assistant
+    runtime: docker
+    plan: free
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: QDRANT_URL
+        sync: false
+      - key: OPENAI_API_KEY
+        sync: false
+    healthCheckPath: /health
