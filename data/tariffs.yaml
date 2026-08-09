@@ -1,0 +1,53 @@
+# STATUS: DRAFT — pending confirmation from City Taxi Saarbrücken management.
+# Known open questions before this can be treated as source-of-truth:
+# VAT inclusion, extra passenger/luggage surcharge, airport transfer pricing model,
+# Krankenfahrten billing, school/corporate contract pricing, cancellation/no-show fee,
+# multi-stop handling, "large area" surcharge trigger definition, effective date,
+# and confirmation that the holiday list below matches actual night-rate application.
+
+currency: EUR
+
+day_rate:                    # 06:00-22:00
+  basic_fee: 4.80
+  distance_bands:
+    - up_to_km: 3
+      rate_per_km: 3.10
+    - from_km: 3.01
+      up_to_km: 10
+      rate_per_km: 2.80
+    - from_km: 10.01
+      up_to_km: null
+      rate_per_km: 2.60
+
+night_rate:                  # 22:00-06:00, and all day Sun/public holidays
+  basic_fee: 4.80
+  distance_bands:
+    - up_to_km: 3
+      rate_per_km: 3.10
+    - from_km: 3.01
+      up_to_km: null
+      rate_per_km: 2.90
+
+surcharges:
+  large_area: 10.00           # applies day, night, Sunday, and public holidays
+
+waiting_time_per_hour: 32.00
+rounding_rule: none            # exact cent, no rounding
+
+holidays:
+  scope: "Saarland (DE)"
+  fixed_dates:
+    - { date: "01-01", name: "Neujahr / New Year's Day" }
+    - { date: "01-06", name: "Heilige Drei Könige" }
+    - { date: "05-01", name: "Tag der Arbeit / Labour Day" }
+    - { date: "08-15", name: "Mariä Himmelfahrt" }
+    - { date: "10-03", name: "Tag der Deutschen Einheit" }
+    - { date: "11-01", name: "Allerheiligen" }
+    - { date: "12-25", name: "1. Weihnachtstag" }
+    - { date: "12-26", name: "2. Weihnachtstag" }
+  variable_dates:
+    - "Karfreitag (Good Friday)"
+    - "Ostermontag (Easter Monday)"
+    - "Christi Himmelfahrt (Ascension Day)"
+    - "Pfingstmontag (Whit Monday)"
+    - "Fronleichnam (Corpus Christi)"
